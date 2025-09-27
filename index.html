@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baireslots - Bonos y Juegos</title>
+  <meta name="description" content="Reclamá tu bono +35% de bienvenida. Atención personalizada por WhatsApp.">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: black;
+      overflow: hidden;
+      color: white;
+    }
+
+    /* Partículas brillantes flotando */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 215, 0, 0.8);
+      border-radius: 50%;
+      box-shadow: 0 0 12px gold;
+      animation: float 6s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-60px) scale(1.3); opacity: 0.6; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    /* Botón brillante */
+    .glow-btn {
+      background: linear-gradient(90deg, #ff0000, #ff7300);
+      color: white;
+      font-weight: bold;
+      padding: 1rem 2rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 0 15px rgba(255, 115, 0, 0.7), 0 0 30px rgba(255, 0, 0, 0.5);
+      cursor: pointer;
+      animation: pulseGlow 2s infinite;
+      font-family: 'Orbitron', sans-serif;
+    }
+    .glow-btn:hover {
+      transform: scale(1.1);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px #ff7300, 0 0 40px #ff0000; }
+      50% { box-shadow: 0 0 40px #ff7300, 0 0 80px #ff0000; }
+    }
+
+    /* Hero section */
+    .hero {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #FFD700;
+      text-shadow: 2px 2px 6px black;
+    }
+
+    /* Ruleta animada */
+    .roulette {
+      animation: spin 12s linear infinite;
+      filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+      width: 160px;
+      height: 160px;
+      position: absolute;
+      left: 40px;
+      bottom: 40px;
+      z-index: 20;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Fondo overlay */
+    .background-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 5;
+    }
+  </style>
+
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)
+    }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '1804654787136659'); // tu ID de Pixel
+    fbq('track', 'PageView'); // contabiliza al cargar la página
+  </script>
+</head>
+<body>
+
+  <!-- Fondo -->
+  <div class="absolute inset-0">
+    <img src="A_digital_illustration_advertises_an_online_gaming.png" 
+         alt="Casino Hero" 
+         class="w-full h-full object-cover" />
+    <div class="background-overlay"></div>
+  </div>
+
+  <!-- Ruleta -->
+  <img src="https://i.ibb.co/D1L2M2c/roulette.png" alt="Ruleta" class="roulette" />
+
+  <!-- Partículas -->
+  <div id="particles"></div>
+
+  <!-- Contenido Hero -->
+  <div class="hero">
+    <h1>🔥 Reclama tu +35% de Bienvenida 🔥</h1>
+    <button class="glow-btn" id="whatsappBtn">Enviar mensaje</button>
+  </div>
+
+  <script>
+    // Partículas dinámicas
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 25; i++) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = Math.random() * 100 + 'vw';
+      sparkle.style.top = Math.random() * 100 + 'vh';
+      sparkle.style.animationDuration = (4 + Math.random() * 4) + 's';
+      container.appendChild(sparkle);
+    }
+
+    // Botón WhatsApp con Meta Pixel
+    document.getElementById('whatsappBtn').addEventListener('click', function(){
+      fbq('track', 'Lead'); // solo al click
+      window.location.href = "https://wa.me/542236701866?text=Quiero%20reclamar%20mi%20bono%20+35%25";
+    });
+  </script>
+
+</body>
+</html>
